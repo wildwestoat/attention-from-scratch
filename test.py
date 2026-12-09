@@ -21,10 +21,9 @@ W_query = torch.nn.Parameter(torch.rand(d_q, d))
 W_key = torch.nn.Parameter(torch.rand(d_k, d))
 W_value = torch.nn.Parameter(torch.rand(d_v, d))
 
-x_1 = embedded_sentence[0]
 
-query_1 = W_query.matmul(x_1)
-key_1 = W_key.matmul(x_1)
-value_1 = W_value.matmul(x_1)
+keys = W_key.matmul(embedded_sentence.T).T
+values = W_value.matmul(embedded_sentence.T).T
 
-print(value_1)
+print("keys.shape:", keys.shape)
+print("values.shape:", values.shape)
