@@ -1,4 +1,5 @@
 import torch
+import torch.nn.functional as F
 
 
 sentence = "Hello from Bangkok."
@@ -28,4 +29,7 @@ values = W_value.matmul(embedded_sentence.T).T
 
 
 omegas = queries.matmul(keys.T)
-print(omegas)
+
+
+attention_weights = F.softmax(omegas / d_k**0.5, dim=0)
+print(attention_weights)
