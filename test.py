@@ -27,4 +27,4 @@ query_1 = W_query.matmul(x_1)
 key_1 = W_key.matmul(x_1)
 value_1 = W_value.matmul(x_1)
 
-print(query_1.shape)
+print(value_1)
