@@ -22,8 +22,10 @@ W_key = torch.nn.Parameter(torch.rand(d_k, d))
 W_value = torch.nn.Parameter(torch.rand(d_v, d))
 
 
+queries = W_query.matmul(embedded_sentence.T).T
 keys = W_key.matmul(embedded_sentence.T).T
 values = W_value.matmul(embedded_sentence.T).T
 
-print("keys.shape:", keys.shape)
-print("values.shape:", values.shape)
+
+omegas = queries.matmul(keys.T)
+print(omegas)
