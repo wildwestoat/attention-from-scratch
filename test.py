@@ -12,5 +12,18 @@ torch.manual_seed(123)
 embed = torch.nn.Embedding(6, 16)
 embedded_sentence = embed(sentence_int).detach()
 
-print(embedded_sentence)
-print(embedded_sentence.shape)
+
+d = embedded_sentence.shape[1]
+
+print(d)
+
+d_q, d_k, d_v = 24, 24, 28
+
+W_query = torch.nn.Parameter(torch.rand(d_q, d))
+W_key = torch.nn.Parameter(torch.rand(d_k, d))
+W_value = torch.nn.Parameter(torch.rand(d_v, d))
+
+
+print(W_query)
+print(W_value)
+
