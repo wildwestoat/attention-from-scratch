@@ -30,6 +30,8 @@ values = W_value.matmul(embedded_sentence.T).T
 
 omegas = queries.matmul(keys.T)
 
-
 attention_weights = F.softmax(omegas / d_k**0.5, dim=0)
-print(attention_weights)
+
+context_vector = attention_weights.matmul(values)
+print(context_vector.shape)
+print(context_vector)
